@@ -5,10 +5,8 @@ import {
   Route,
   Link,
   useParams,
-  useLocation,
-  useNavigate
+  useLocation
 } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import matter from 'gray-matter';
 import { Buffer } from 'buffer';
@@ -17,21 +15,10 @@ import rehypeKatex from 'rehype-katex';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
-import {
-  FiCpu,
-  FiAward,
-  FiShield,
-  FiGithub,
-  FiLinkedin,
-  FiEye,
-  FiLock,
-  FiCloud
-} from 'react-icons/fi';
-import { SiHackerrank, SiTryhackme } from 'react-icons/si';
-
 if (typeof window !== 'undefined') {
   window.Buffer = Buffer;
 }
+
 
 const PROJECTS = [
   {
@@ -118,106 +105,29 @@ const PROJECTS = [
 const SKILL_CATEGORIES = [
   {
     title: 'Offensive Security',
-    items: [
-      'Pentesting',
-      'Nmap / Wireshark',
-      'OWASP',
-      'Cryptography',
-      'Metasploit',
-      'Burp Suite',
-      'Social Engineering',
-      'Maldev'
-    ]
+    items: ['Pentesting', 'Nmap / Wireshark', 'OWASP', 'Cryptography', 'Metasploit', 'Burp Suite', 'Social Engineering', 'Maldev']
   },
   {
     title: 'Defensive Security',
-    items: [
-      'Threat Intelligence',
-      'SIEM Architecture',
-      'IAM / AWS Security',
-      'Firewall Rules',
-      'Vulnerability Mgmt',
-      'Incident Response',
-      'Network Infra'
-    ]
+    items: ['Threat Intelligence', 'SIEM Architecture', 'IAM / AWS Security', 'Firewall Rules', 'Vulnerability Mgmt', 'Incident Response', 'Network Infra']
   },
   {
     title: 'Artificial Intelligence',
-    items: [
-      'LLM Agents',
-      'PyTorch & TensorFlow',
-      'Computer Vision (CNNs)',
-      'Machine/Deep Learning'
-    ]
+    items: ['LLM Agents', 'PyTorch & TensorFlow', 'Computer Vision (CNNs)', 'Machine/Deep Learning']
   },
   {
     title: 'Dev & Cloud Ops',
-    items: [
-      'Python (Advanced)',
-      'C++',
-      'AWS Cloud',
-      'Docker / Containers',
-      'Linux / Bash Scripting',
-      'SQL / PostgreSQL'
-    ]
+    items: ['Python (Advanced)', 'C++', 'AWS Cloud', 'Docker / Containers', 'Linux / Bash Scripting', 'SQL / PostgreSQL']
   }
 ];
 
 const CERTIFICATES = [
-  {
-    name: 'Professional Cloud Security (CPCS)',
-    issuer: 'IBSEC',
-    date: 'Jan 2026',
-    id: 'cpcs-2026',
-    skills: ['Cloud Arch', 'IAM', 'STRIDE'],
-    icon: <FiCloud />,
-    image: '/images/cloud_ibsec.PNG'
-  },
-  {
-    name: 'Red Team Operations (CRTOM)',
-    issuer: 'RED TEAM LEADERS',
-    date: 'Dez 2025',
-    id: 'crtom-x92',
-    skills: ['Adversary Emulation', 'C2 Governance'],
-    icon: <FiLock />,
-    image: '/images/crtom.PNG'
-  },
-  {
-    name: 'Certified Ethical Hacker (CEH)',
-    issuer: 'IBSEC',
-    date: 'Mar 2025',
-    id: 'ceh-2025',
-    skills: ['Pentest', 'Exploitation'],
-    icon: <FiShield />,
-    image: '/images/ceh.PNG'
-  },
-  {
-    name: 'Analista SOC (IC-SOC-380)',
-    issuer: 'IBSEC',
-    date: 'Abr 2025',
-    id: 'soc-380',
-    skills: ['SIEM', 'Incident Response'],
-    icon: <FiEye />,
-    image: '/images/soc.PNG'
-  },
-  {
-    name: 'AWS Cloud Practitioner',
-    issuer: 'AWS',
-    date: 'Ago 2025',
-    id: 'aws-cloud',
-    skills: ['Cloud Security', 'IAM'],
-    icon: <FiAward />,
-    image: '/images/awsEssentials.PNG'
-  },
-  {
-    name: 'IBM AI Engineering',
-    issuer: 'IBM',
-    date: 'Dez 2024',
-    id: 'ibm-ai',
-    skills: ['Deep Learning', 'TensorFlow'],
-    icon: <FiCpu />,
-    image: '/images/ibm.PNG'
-  }
+  { name: 'Professional Cloud Security (CPCS)', issuer: 'IBSEC', date: 'Jan 2026', image: '/images/cloud_ibsec.PNG' },
+  { name: 'Red Team Operations (CRTOM)', issuer: 'Red Team Leaders', date: 'Dez 2025', image: '/images/crtom.PNG' },
+  { name: 'Certified Ethical Hacker (CEH)', issuer: 'IBSEC', date: 'Mar 2025', image: '/images/ceh.PNG' },
+  { name: 'Analista SOC (IC-SOC-380)', issuer: 'IBSEC', date: 'Abr 2025', image: '/images/soc.PNG' },
+  { name: 'AWS Cloud Practitioner', issuer: 'AWS', date: 'Ago 2025', image: '/images/awsEssentials.PNG' },
+  { name: 'IBM AI Engineering', issuer: 'IBM', date: 'Dez 2024', image: '/images/ibm.PNG' }
 ];
 
 const EXPERIENCES = [
@@ -238,7 +148,7 @@ const EXPERIENCES = [
     tech: ['Suporte Técnico', 'Banco de Dados', 'TI']
   },
   {
-    role: 'Cyber Threat Hunter',
+    role: 'Cyber Threat Hunter (freelance)',
     company: 'IPV7 [HuntersPay]',
     period: 'Abr 2025 - Presente',
     description:
@@ -264,71 +174,46 @@ const EXPERIENCES = [
 ];
 
 const SOCIAL_LINKS = [
-  {
-    name: 'GitHub',
-    url: 'https://github.com/Makonmm',
-    icon: <FiGithub />,
-    label: 'Repos',
-    color: 'hover:text-zinc-100'
-  },
-  {
-    name: 'LinkedIn',
-    url: 'https://linkedin.com/in/matheus-henrique-ramos-siqueira-890052200/',
-    icon: <FiLinkedin />,
-    label: 'Professional',
-    color: 'hover:text-blue-400'
-  },
-  {
-    name: 'TryHackMe',
-    url: 'https://tryhackme.com/p/zurawie',
-    icon: <SiTryhackme />,
-    label: 'Cyber Training',
-    color: 'hover:text-red-500'
-  },
-  {
-    name: 'HackerRank',
-    url: 'https://www.hackerrank.com/profile/matheushenriqu45',
-    icon: <SiHackerrank />,
-    label: 'Algorithms',
-    color: 'hover:text-green-500'
-  }
+  { name: 'GitHub', url: 'https://github.com/Makonmm' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/matheus-henrique-ramos-siqueira/' },
+  { name: 'TryHackMe', url: 'https://tryhackme.com/p/zurawie' },
+  { name: 'HackerRank', url: 'https://www.hackerrank.com/profile/matheushenriqu45' }
 ];
+
+const NAV = [
+  { hash: 'sobre', label: 'sobre' },
+  { hash: 'projetos', label: 'projetos' },
+  { hash: 'experiencia', label: 'experiência' },
+  { hash: 'habilidades', label: 'habilidades' },
+  { hash: 'certificados', label: 'certificados' },
+  { hash: 'links', label: 'links' }
+];
+
+/* ------------------------------------------------------------------ */
+/* Helpers                                                            */
+/* ------------------------------------------------------------------ */
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+
+const prettyUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 const useMarkdownPosts = () => {
   const [posts, setPosts] = useState([]);
 
   useEffect(() => {
     const loadPosts = async () => {
-      const modules = import.meta.glob('./content/*.md', {
-        query: '?raw',
-        import: 'default'
-      });
-
-      const loadedPosts = [];
+      const modules = import.meta.glob('./content/*.md', { query: '?raw', import: 'default' });
+      const loaded = [];
 
       for (const path in modules) {
-        const rawText = await modules[path]();
-        const { data, content } = matter(rawText);
-
-        loadedPosts.push({
-          ...data,
-          content,
-          slug: path.split('/').pop().replace('.md', ''),
-          id: data.id || path.split('/').pop().replace('.md', '')
-        });
+        const raw = await modules[path]();
+        const { data, content } = matter(raw);
+        const slug = path.split('/').pop().replace('.md', '');
+        loaded.push({ ...data, content, slug, id: data.id || slug });
       }
 
-      setPosts(
-        loadedPosts.sort(
-          (a, b) =>
-            new Date(
-              b.date?.split('/').reverse().join('-') || 0
-            ) -
-            new Date(
-              a.date?.split('/').reverse().join('-') || 0
-            )
-        )
-      );
+      const toDate = (d) => new Date(d?.split('/').reverse().join('-') || 0);
+      setPosts(loaded.sort((a, b) => toDate(b.date) - toDate(a.date)));
     };
 
     loadPosts();
@@ -337,692 +222,306 @@ const useMarkdownPosts = () => {
   return posts;
 };
 
-const SectionTitle = ({ title, subtitle }) => (
-  <div className="flex flex-col mb-6 font-mono">
-    <h2 className="text-xl font-medium text-zinc-100">
-      <span className="text-emerald-500 mr-3">#</span>
-      {title}
-    </h2>
+/* ------------------------------------------------------------------ */
+/* Cabeçalho / rodapé                                                 */
+/* ------------------------------------------------------------------ */
 
-    {subtitle && (
-      <span className="text-sm text-zinc-500 mt-1 pl-6">
-        {subtitle}
-      </span>
-    )}
-  </div>
+const Header = () => (
+  <header>
+    <h1 className="text-2xl font-bold text-zinc-100 sm:text-3xl">
+      <Link to="/" className="!text-zinc-100 !no-underline">
+        Matheus Henrique
+      </Link>
+    </h1>
+    <p className="mt-1 text-zinc-500">Computer Science | Cybersecurity &amp; AI</p>
+
+    <nav className="mt-6 text-sm">
+      {NAV.map((n) => (
+        <React.Fragment key={n.hash}>
+          <Link to={{ pathname: '/', hash: `#${n.hash}` }}>{n.label}</Link>
+          <span className="text-zinc-700"> | </span>
+        </React.Fragment>
+      ))}
+      <Link to="/writeups">writeups</Link>
+    </nav>
+
+    <hr />
+  </header>
 );
 
-const ProjectCard = ({ project, index }) => {
-  const Component = project.link ? motion.a : motion.div;
+const Footer = ({ onTerminal }) => {
+  const now = new Date();
+  const updated = now.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
 
   return (
-    <Component
-      href={project.link || undefined}
-      target={project.link ? '_blank' : undefined}
-      rel={project.link ? 'noopener noreferrer' : undefined}
-      initial={{ opacity: 0, x: -10 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.05, duration: 0.3 }}
-      className={`group relative py-2 transition-all duration-300 flex flex-col h-full ${
-        project.link ? 'cursor-pointer block' : ''
-      }`}
-    >
-      <div className="mb-2 flex justify-between items-start">
-        <span className="text-[10px] uppercase tracking-wider text-zinc-500 font-mono">
-          {project.type}
-        </span>
-
-        {project.link && (
-          <span className="text-xs font-mono text-zinc-600 group-hover:text-emerald-500 transition-colors">
-            [↗]
-          </span>
-        )}
-      </div>
-
-      <h3 className="text-lg font-medium mb-2 text-zinc-100 group-hover:text-emerald-400 transition-colors">
-        {project.title}
-      </h3>
-
-      <p className="text-zinc-400 text-sm mb-4 flex-grow leading-relaxed font-sans">
-        {project.description}
+    <footer className="mt-16 text-sm text-zinc-500">
+      <hr />
+      <p>
+        © {now.getFullYear()} Matheus Henrique. Última atualização: {updated}.
       </p>
-
-      <div className="flex flex-wrap gap-2 mt-auto font-mono">
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            className="text-[10px] bg-zinc-900 text-zinc-400 border border-zinc-800 px-2 py-1 group-hover:border-zinc-700 group-hover:text-zinc-300 transition-colors"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-    </Component>
+      <p className="mt-1">
+        <a href="#top">voltar ao topo</a>
+        <span className="text-zinc-700"> | </span>
+        <button onClick={onTerminal} className="text-emerald-400 underline underline-offset-[3px] hover:text-emerald-300">
+          abrir terminal
+        </button>
+      </p>
+    </footer>
   );
 };
 
-const CertModal = ({ cert, onClose }) => {
-  if (!cert) return null;
+/* ------------------------------------------------------------------ */
+/* Terminal (aberto pelo rodapé)                                       */
+/* ------------------------------------------------------------------ */
 
-  return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 cursor-pointer"
-      >
-        <motion.div
-          initial={{ scale: 0.95, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.95, opacity: 0 }}
-          onClick={(e) => e.stopPropagation()}
-          className="relative max-w-4xl w-full bg-[#050505] border border-zinc-800 overflow-hidden shadow-2xl"
-        >
-          <div className="flex justify-between items-center bg-zinc-900/50 p-4 border-b border-zinc-800 text-sm font-mono">
-            <span className="text-zinc-400">
-              viewer.exe - {cert.id}
-            </span>
-
-            <button
-              onClick={onClose}
-              className="text-zinc-500 hover:text-red-400 transition-colors"
-            >
-              [x]
-            </button>
-          </div>
-
-          <div className="p-4 flex justify-center">
-            <img
-              src={cert.image}
-              alt={cert.name}
-              className="w-full h-auto max-h-[70vh] object-contain"
-            />
-          </div>
-
-          <div className="p-4 bg-zinc-900/50 border-t border-zinc-800 flex justify-between items-center text-sm font-mono">
-            <h3 className="text-zinc-100">{cert.name}</h3>
-            <span className="text-zinc-500">{cert.date}</span>
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
-  );
-};
-
-const Header = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const handleScroll = (id) => {
-    if (location.pathname === '/') {
-      const element = document.getElementById(id);
-
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      navigate(`/#${id}`);
-    }
-  };
-
-  return (
-    <header className="fixed top-0 left-0 w-full bg-[#050505]/90 backdrop-blur-md border-b border-zinc-900 p-4 text-sm flex justify-between items-center z-50 font-mono">
-      <div className="flex items-center gap-6 max-w-6xl mx-auto w-full">
-        <Link
-          to="/"
-          className="text-zinc-100 font-medium flex items-center gap-2 hover:text-emerald-400 transition-colors"
-        >
-          [matheush.sys]
-        </Link>
-
-        <nav className="hidden md:flex gap-6 text-zinc-500 ml-auto text-xs lg:text-sm">
-          <button
-            onClick={() => handleScroll('about')}
-            className="hover:text-zinc-100 transition-colors"
-          >
-            ./about
-          </button>
-
-          <button
-            onClick={() => handleScroll('projects')}
-            className="hover:text-zinc-100 transition-colors"
-          >
-            ./projects
-          </button>
-
-          <button
-            onClick={() => handleScroll('experience')}
-            className="hover:text-zinc-100 transition-colors"
-          >
-            ./experience
-          </button>
-
-          <button
-            onClick={() => handleScroll('certs')}
-            className="hover:text-zinc-100 transition-colors"
-          >
-            ./certs
-          </button>
-
-          <button
-            onClick={() => handleScroll('links')}
-            className="hover:text-zinc-100 transition-colors"
-          >
-            ./links
-          </button>
-
-          <Link
-            to="/writeups"
-            className="hover:text-zinc-100 transition-colors"
-          >
-            ./writeups
-          </Link>
-        </nav>
-      </div>
-    </header>
-  );
-};
-
-const InteractiveTerminal = () => {
+const Terminal = ({ onClose }) => {
   const [input, setInput] = useState('');
-  const [history, setHistory] = useState([
-    'Type "help" to see available commands.'
-  ]);
-  const [isOpen, setIsOpen] = useState(false);
+  const [history, setHistory] = useState(['Digite "help" para ver os comandos.']);
   const bottomRef = useRef(null);
 
   useEffect(() => {
-    if (bottomRef.current) {
-      bottomRef.current.scrollIntoView({ behavior: 'smooth' });
-    }
+    bottomRef.current?.scrollIntoView();
   }, [history]);
 
-  const handleCommand = (e) => {
+  const run = (e) => {
+    if (e.key === 'Escape') return onClose();
     if (e.key !== 'Enter') return;
 
     const cmd = input.trim().toLowerCase();
-    let response = '';
+    let out = '';
 
     switch (cmd) {
       case 'help':
-        response =
-          'Available commands: ls, whoami, contact, clear, exit, date';
+        out = 'Comandos: ls, whoami, contact, date, clear, exit';
         break;
-
       case 'ls':
-        response =
-          'drwx------ home/\ndrwxr-xr-x writeups/\ndrwxr-xr-x projects/\n-r--r--r-- about_me.txt';
+        out = 'drwx------ home/\ndrwxr-xr-x writeups/\ndrwxr-xr-x projects/\n-r--r--r-- about_me.txt';
         break;
-
       case 'whoami':
-        response =
-          'Visitor (UID: 1001) | Gid: 1001 | Groups: 1001(guest)';
+        out = 'Visitor (UID: 1001) | Gid: 1001 | Groups: 1001(guest)';
         break;
-
       case 'contact':
-        response =
-          'LinkedIn: https://linkedin.com/in/matheus-henrique-ramos-siqueira-890052200/\nGitHub: https://github.com/Makonmm\nTryHackMe: https://tryhackme.com/p/zurawie';
+        out = SOCIAL_LINKS.map((l) => `${l.name}: ${l.url}`).join('\n');
         break;
-
       case 'sudo':
-        response =
-          'user is not in the sudoers file. This incident will be reported.';
+        out = 'user is not in the sudoers file. This incident will be reported.';
         break;
-
       case 'date':
-        response = new Date().toString();
+        out = new Date().toString();
         break;
-
       case 'clear':
         setHistory([]);
         setInput('');
         return;
-
       case 'exit':
-        setIsOpen(false);
-        setInput('');
+        onClose();
         return;
-
       default:
-        response = cmd
-          ? `bash: ${cmd}: command not found`
-          : '';
+        out = cmd ? `bash: ${cmd}: command not found` : '';
     }
 
-    setHistory((prevHistory) => [
-      ...prevHistory,
-      cmd
-        ? `guest@matheush:~$ ${cmd}`
-        : 'guest@matheush:~$',
-      response
-    ]);
-
+    setHistory((h) => [...h, `guest@matheush:~$ ${cmd}`, out]);
     setInput('');
   };
 
-  if (!isOpen) {
-    return (
-      <button
-        onClick={() => setIsOpen(true)}
-        className="fixed bottom-6 right-6 bg-[#050505] text-zinc-400 px-4 py-3 text-sm border border-zinc-800 hover:border-emerald-500 hover:text-emerald-400 transition-all z-50 flex items-center gap-3 shadow-lg font-mono"
-      >
-        <span className="text-emerald-500 font-bold">{'>_'}</span>{' '}
-        _terminal
-      </button>
-    );
-  }
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      className="fixed bottom-6 right-6 w-full max-w-[450px] h-80 bg-[#050505] border border-zinc-800 p-0 text-sm text-zinc-300 shadow-2xl z-50 flex flex-col overflow-hidden font-mono"
-    >
-      <div className="flex justify-between items-center bg-zinc-900/50 p-3 border-b border-zinc-800 text-xs">
-        <span className="text-zinc-500">root@bash:~</span>
-
-        <button
-          onClick={() => setIsOpen(false)}
-          className="text-zinc-500 hover:text-red-400 transition-colors"
-        >
-          [x]
-        </button>
+    <div className="fixed bottom-4 right-4 z-50 flex h-72 w-[calc(100%-2rem)] max-w-md flex-col border border-zinc-700 bg-[#050505] text-sm">
+      <div className="flex justify-between border-b border-zinc-800 px-3 py-1 text-xs text-zinc-500">
+        <span>terminal</span>
+        <button onClick={onClose} className="hover:text-zinc-200">fechar</button>
       </div>
-
-      <div className="flex-grow overflow-y-auto p-4 space-y-2">
+      <div className="flex-grow overflow-y-auto p-3">
         {history.map((line, i) => (
-          <div
-            key={i}
-            className="whitespace-pre-wrap break-words"
-          >
-            {line.startsWith('guest@') ? (
-              <span className="text-emerald-500">{line}</span>
-            ) : (
-              <span className="text-zinc-400">{line}</span>
-            )}
+          <div key={i} className={`whitespace-pre-wrap break-words ${line.startsWith('guest@') ? 'text-emerald-400' : 'text-zinc-400'}`}>
+            {line}
           </div>
         ))}
-
-        <div className="flex items-center">
-          <span className="mr-2 text-emerald-500 whitespace-nowrap">
-            guest@matheush:~$
-          </span>
-
+        <div className="flex">
+          <span className="mr-2 whitespace-nowrap text-emerald-400">guest@matheush:~$</span>
           <input
-            type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleCommand}
-            className="bg-transparent outline-none flex-grow text-zinc-100 focus:ring-0 w-full"
+            onKeyDown={run}
+            aria-label="comando"
+            className="w-full bg-transparent text-zinc-100 outline-none"
             autoFocus
             spellCheck="false"
           />
         </div>
-
         <div ref={bottomRef} />
       </div>
-    </motion.div>
+    </div>
   );
 };
 
-const HomePage = () => {
-  const location = useLocation();
-  const [selectedCert, setSelectedCert] = useState(null);
+/* ------------------------------------------------------------------ */
+/* Páginas                                                            */
+/* ------------------------------------------------------------------ */
+
+const HomePage = ({ posts }) => {
+  const { hash } = useLocation();
 
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace('#', '');
-      const element = document.getElementById(id);
-
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      }
-    }
-  }, [location]);
+    if (!hash) return;
+    const el = document.getElementById(hash.slice(1));
+    if (el) setTimeout(() => el.scrollIntoView(), 50);
+  }, [hash]);
 
   return (
-    <div className="max-w-4xl mx-auto px-6 py-24 flex-grow relative z-10 w-full">
-      <section className="mb-32 pt-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="text-zinc-500 text-sm mb-4 flex items-center font-mono">
-            <span className="text-emerald-500 mr-2 font-bold">
-              {'_'}
-            </span>{' '}
-            ./whoami
-          </div>
+    <>
+      <p>
+        Bem-vindo(a) ao meu portfólio. Aqui você encontra informações técnicas e
+        profissionais sobre mim.
+      </p>
 
-          <h1 className="text-4xl md:text-6xl tracking-tight text-zinc-100 mb-6 font-mono font-medium">
-            Matheus Henrique
-          </h1>
+      <h2 id="sobre">Sobre</h2>
+      <p>
+        Estou graduando em Ciência da Computação e faço estágio na área de automação de
+        processos (RPA). Tenho interesse e experiência prática em IA, RPA e
+        Cibersegurança. Atualmente estou nos melhores 2% do ranking do TryHackMe e também
+        já alcancei o top 1 de uma plataforma privada de Bug Bounty.
+      </p>
 
-          <p className="text-lg text-zinc-400 leading-relaxed max-w-2xl mb-8 font-sans">
-            [
-            <span className="text-emerald-400 font-mono">
-              Computer Science
-            </span>{' '}
-            |{' '}
-            <span className="text-emerald-400 font-mono">
-              Cybersecurity
-            </span>{' '}
-            &{' '}
-            <span className="text-emerald-400 font-mono">
-              AI
-            </span>
-            ]
-            <br />
-            Bem-vindo (a) ao meu portfólio, aqui você encontra
-            informações técnicas e profissionais sobre mim.
+      <h2 id="projetos">Projetos</h2>
+      {PROJECTS.map((p) => (
+        <div key={p.id} className="mb-7">
+          <h3>
+            {p.link ? <a href={p.link} {...ext}>{p.title}</a> : p.title}
+            <span className="font-normal text-zinc-500"> ({p.type})</span>
+          </h3>
+          <p>{p.description}</p>
+          <p className="text-sm text-zinc-500">{p.tags.join(', ')}</p>
+        </div>
+      ))}
+
+      <h2 id="experiencia">Experiência</h2>
+      {EXPERIENCES.map((e) => (
+        <div key={`${e.company}-${e.role}`} className="mb-7">
+          <h3>{e.role}</h3>
+          <p className="text-zinc-400">
+            {e.company}, {e.period}
           </p>
+          <p>{e.description}</p>
+          <p className="text-sm text-zinc-500">{e.tech.join(', ')}</p>
+        </div>
+      ))}
 
-          <div className="flex gap-4 text-sm font-mono">
-            <a
-              href="https://linkedin.com/in/matheus-henrique-ramos-siqueira-890052200/"
-              target="_blank"
-              rel="noreferrer"
-              className="bg-zinc-100 text-[#050505] hover:bg-emerald-400 px-6 py-2.5 transition-colors flex items-center gap-2 font-bold"
-            >
-              <FiLinkedin /> Conectar
-            </a>
-
-            <a
-              href="https://github.com/Makonmm"
-              target="_blank"
-              rel="noreferrer"
-              className="border border-zinc-700 hover:border-zinc-500 text-zinc-300 px-6 py-2.5 transition-colors flex items-center gap-2"
-            >
-              <FiGithub /> GitHub
-            </a>
+      <h2 id="habilidades">Habilidades</h2>
+      <dl>
+        {SKILL_CATEGORIES.map((c) => (
+          <div key={c.title} className="mb-4">
+            <dt className="font-bold text-zinc-100">{c.title}</dt>
+            <dd>{c.items.join(', ')}</dd>
           </div>
-        </motion.div>
-      </section>
+        ))}
+      </dl>
 
-      <section
-        id="about"
-        className="mb-24 scroll-mt-32"
-      >
-        <SectionTitle title="about_me.txt" />
+      <h2 id="certificados">Certificados</h2>
+      <ul className="list-disc space-y-1 pl-6 marker:text-zinc-600">
+        {CERTIFICATES.map((c) => (
+          <li key={c.name}>
+            <a href={c.image} {...ext}>{c.name}</a>
+            <span className="text-zinc-500"> — {c.issuer}, {c.date}</span>
+          </li>
+        ))}
+      </ul>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="py-2 text-zinc-400 leading-relaxed space-y-4 font-sans"
-        >
-          <p>
-            Estou graduando em Ciência da Computação e faço estágio
-            na área de automação de processos (RPA). Tenho interesse
-            e experiência prática em IA, RPA e Cibersegurança.
-            Atualmente estou nos melhores 2% do ranking do TryHackMe
-            e também já alcancei o top 1 de uma plataforma privada
-            de Bug Bounty.
+      {posts.length > 0 && (
+        <>
+          <h2 id="writeups">Writeups recentes</h2>
+          <ul className="list-disc space-y-1 pl-6 marker:text-zinc-600">
+            {posts.slice(0, 3).map((post) => (
+              <li key={post.id}>
+                <Link to={`/writeups/${post.id}`}>{post.title}</Link>
+                <span className="text-zinc-500"> — {post.date}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-sm">
+            <Link to="/writeups">ver todos</Link>
           </p>
-        </motion.div>
-      </section>
+        </>
+      )}
 
-      <section
-        id="projects"
-        className="mb-24 scroll-mt-32"
-      >
-        <SectionTitle
-          title="./projects"
-          subtitle={`${PROJECTS.length} repositories found`}
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section
-        id="experience"
-        className="mb-24 scroll-mt-32"
-      >
-        <SectionTitle title="experience.log" />
-
-        <div className="space-y-12 py-2">
-          {EXPERIENCES.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="flex flex-col"
-            >
-              <div className="flex flex-col mb-2 font-mono">
-                <h3 className="text-lg text-zinc-100">
-                  <span className="text-emerald-500 mr-3 text-sm">
-                    [*]
-                  </span>
-                  {exp.role}
-                </h3>
-
-                <span className="text-sm text-emerald-400 mb-2 mt-1">
-                  {exp.company}{' '}
-                  <span className="text-zinc-600 ml-2">
-                    [{exp.period}]
-                  </span>
-                </span>
-              </div>
-
-              <p className="text-zinc-400 text-sm mb-4 leading-relaxed font-sans">
-                {exp.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 font-mono">
-                {exp.tech.map((t, i) => (
-                  <span
-                    key={i}
-                    className="text-[10px] bg-zinc-900 text-zinc-400 border border-zinc-800 px-2 py-1"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mb-24">
-        <SectionTitle title="skills.json" />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          {SKILL_CATEGORIES.map((cat, index) => (
-            <div key={index} className="py-2">
-              <div className="flex items-center mb-4 text-zinc-100 font-mono text-lg">
-                <span className="text-emerald-500 mr-3">
-                  {'//'}
-                </span>{' '}
-                {cat.title}
-              </div>
-
-              <ul className="space-y-3 font-mono">
-                {cat.items.map((item, i) => (
-                  <li
-                    key={i}
-                    className="text-sm text-zinc-400 flex items-center gap-2"
-                  >
-                    <span className="text-zinc-700">{'>'}</span>{' '}
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section
-        id="certs"
-        className="mb-24 scroll-mt-32"
-      >
-        <SectionTitle
-          title="./certificates"
-          subtitle="View credentials"
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {CERTIFICATES.map((cert, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              onClick={() => setSelectedCert(cert)}
-              className="group flex flex-col py-4 transition-all cursor-pointer"
-            >
-              <div className="flex items-start justify-between mb-3 font-mono">
-                <div className="text-zinc-600 group-hover:text-emerald-400 transition-colors text-2xl">
-                  {cert.icon}
-                </div>
-
-                <div className="text-xs text-zinc-500">
-                  [{cert.date}]
-                </div>
-              </div>
-
-              <h3 className="text-zinc-100 mb-1 group-hover:text-emerald-400 transition-colors flex items-center gap-2 font-mono text-lg">
-                {cert.name}
-                <FiEye className="opacity-0 group-hover:opacity-100 transition-opacity text-zinc-500" />
-              </h3>
-
-              <span className="text-sm text-zinc-500 mb-4 font-mono">
-                {cert.issuer}
-              </span>
-
-              <div className="flex flex-wrap gap-2 mt-auto font-mono">
-                {cert.skills.slice(0, 3).map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-[10px] text-zinc-400 px-1 py-0.5 border border-zinc-800 bg-zinc-900/50"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        <CertModal
-          cert={selectedCert}
-          onClose={() => setSelectedCert(null)}
-        />
-      </section>
-
-      <section
-        id="links"
-        className="mb-12 scroll-mt-32"
-      >
-        <SectionTitle title="./links" />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {SOCIAL_LINKS.map((link, index) => (
-            <a
-              key={index}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 py-4 transition-all duration-300 font-mono"
-            >
-              <div
-                className={`text-2xl text-zinc-600 ${link.color} transition-colors`}
-              >
-                {link.icon}
-              </div>
-
-              <div>
-                <h3 className="text-zinc-300 group-hover:text-zinc-100 mb-1">
-                  {link.name}
-                </h3>
-
-                <span className="text-xs text-zinc-600 tracking-wide">
-                  {link.label}
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    </div>
+      <h2 id="links">Links</h2>
+      <ul className="list-disc space-y-1 pl-6 marker:text-zinc-600">
+        {SOCIAL_LINKS.map((l) => (
+          <li key={l.name} className="break-words">
+            {l.name}: <a href={l.url} {...ext}>{prettyUrl(l.url)}</a>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 };
 
 const WriteupsPage = ({ posts }) => (
-  <div className="max-w-4xl mx-auto px-6 py-24 flex-grow relative w-full min-h-screen">
-    <div className="mb-12">
-      <Link
-        to="/"
-        className="inline-flex items-center text-zinc-500 hover:text-zinc-300 transition-colors mb-6 text-sm font-mono"
-      >
-        {'<-'} cd ..
-      </Link>
-
-      <h1 className="text-3xl tracking-tight text-zinc-100 font-mono font-medium">
-        <span className="text-emerald-500 mr-3">#</span>
-        ~/writeups
-      </h1>
-    </div>
-
-    <div className="flex flex-col gap-6">
-      {posts.length > 0 ? (
-        posts.map((post) => (
-          <Link
-            to={`/writeups/${post.id}`}
-            key={post.id}
-            className="group flex flex-col sm:flex-row sm:items-center justify-between py-4 transition-all font-mono"
-          >
-            <div className="flex flex-col">
-              <span className="text-zinc-100 mb-2 group-hover:text-emerald-400 transition-colors text-lg">
-                {post.title}
-              </span>
-
-              <div className="flex items-center gap-4 text-xs text-zinc-500">
-                <span>{post.date}</span>
-
-                <div className="flex gap-2">
-                  {post.tags &&
-                    post.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="border border-zinc-800 bg-zinc-900/50 px-1.5 py-0.5"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                </div>
-              </div>
-            </div>
-
-            <span className="text-zinc-700 group-hover:text-emerald-400 mt-4 sm:mt-0 transition-colors text-sm">
-              {'[READ]'}
-            </span>
-          </Link>
-        ))
-      ) : (
-        <div className="text-zinc-500 py-4 font-mono">
-          Directory is empty.
-        </div>
-      )}
-    </div>
-  </div>
+  <>
+    <h2 className="!mt-0">Writeups</h2>
+    {posts.length > 0 ? (
+      <ul className="list-disc space-y-2 pl-6 marker:text-zinc-600">
+        {posts.map((post) => (
+          <li key={post.id}>
+            <Link to={`/writeups/${post.id}`}>{post.title}</Link>
+            <span className="text-zinc-500"> — {post.date}</span>
+            {post.tags?.length > 0 && (
+              <span className="text-sm text-zinc-600"> ({post.tags.slice(0, 3).join(', ')})</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p className="text-zinc-500">Nenhum writeup publicado ainda.</p>
+    )}
+  </>
 );
+
+const md = {
+  h1: ({ node, ...p }) => <h2 className="text-xl" {...p} />,
+  h2: ({ node, ...p }) => <h2 {...p} />,
+  h3: ({ node, ...p }) => <h3 className="mb-3 mt-8" {...p} />,
+  p: ({ node, ...p }) => <p className="mb-5" {...p} />,
+  ul: ({ node, ...p }) => <ul className="mb-5 list-disc space-y-1 pl-6 marker:text-zinc-600" {...p} />,
+  ol: ({ node, ...p }) => <ol className="mb-5 list-decimal space-y-1 pl-6 marker:text-zinc-600" {...p} />,
+  a: ({ node, ...p }) => <a {...ext} {...p} />,
+  strong: ({ node, ...p }) => <strong className="text-zinc-100" {...p} />,
+  blockquote: ({ node, ...p }) => <blockquote className="my-5 border-l-2 border-zinc-700 pl-4 text-zinc-400" {...p} />,
+  hr: () => <hr />,
+  img: ({ node, ...p }) => <img className="my-5 h-auto max-w-full" alt="" {...p} />,
+  table: ({ node, ...p }) => (
+    <div className="my-5 overflow-x-auto">
+      <table className="border-collapse text-sm" {...p} />
+    </div>
+  ),
+  th: ({ node, ...p }) => <th className="border border-zinc-700 px-3 py-1 text-left text-zinc-100" {...p} />,
+  td: ({ node, ...p }) => <td className="border border-zinc-700 px-3 py-1" {...p} />,
+  pre: ({ children }) => <>{children}</>,
+  code({ node, className, children, ...props }) {
+    const match = /language-(\w+)/.exec(className || '');
+    const text = String(children);
+
+    if (match || text.includes('\n')) {
+      return (
+        <div className="my-5 border border-zinc-800 text-sm">
+          <SyntaxHighlighter
+            style={vscDarkPlus}
+            language={match ? match[1] : 'text'}
+            PreTag="div"
+            customStyle={{ margin: 0, padding: '1rem', background: 'transparent' }}
+          >
+            {text.replace(/\n$/, '')}
+          </SyntaxHighlighter>
+        </div>
+      );
+    }
+
+    return (
+      <code className="bg-zinc-900 px-1 text-[0.95em] text-zinc-100" {...props}>
+        {children}
+      </code>
+    );
+  }
+};
 
 const ArticleReader = ({ posts }) => {
   const { id } = useParams();
@@ -1030,197 +529,58 @@ const ArticleReader = ({ posts }) => {
 
   if (!post) {
     return (
-      <div className="text-center mt-32 text-red-400 font-mono">
-        404: FILE NOT FOUND
-      </div>
+      <>
+        <h2 className="!mt-0">404 — arquivo não encontrado</h2>
+        <p>
+          <Link to="/writeups">voltar para os writeups</Link>
+        </p>
+      </>
     );
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-24 flex-grow relative w-full min-h-screen">
-      <Link
-        to="/writeups"
-        className="inline-flex items-center text-zinc-500 hover:text-zinc-300 transition-colors mb-10 text-sm font-mono"
-      >
-        {'<-'} ls ./writeups
-      </Link>
-
-      <article className="prose prose-invert prose-zinc max-w-none">
-        <header className="mb-10 border-b border-zinc-800 pb-8 font-mono">
-          <div className="flex flex-wrap gap-2 mb-6">
-            {post.tags &&
-              post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs text-zinc-400 border border-zinc-800 px-2 py-1 bg-zinc-900/50"
-                >
-                  {tag}
-                </span>
-              ))}
-          </div>
-
-          <h1 className="text-2xl md:text-4xl tracking-tight text-zinc-100 mb-4">
-            {post.title}
-          </h1>
-
-          <div className="flex items-center gap-4 text-sm text-zinc-500">
-            <span>[+] {post.date}</span>
-          </div>
-        </header>
-
-        <div className="text-zinc-300 leading-8 text-sm md:text-base font-sans">
-          <ReactMarkdown
-            remarkPlugins={[remarkMath]}
-            rehypePlugins={[rehypeKatex]}
-            components={{
-              h1: ({ node, ...props }) => (
-                <h1
-                  className="text-2xl md:text-3xl text-zinc-100 mt-12 mb-6 font-mono font-medium"
-                  {...props}
-                />
-              ),
-
-              h2: ({ node, ...props }) => (
-                <h2
-                  className="text-xl md:text-2xl text-zinc-100 mt-10 mb-4 border-b border-zinc-800 pb-2 inline-block font-mono font-medium"
-                  {...props}
-                />
-              ),
-
-              h3: ({ node, ...props }) => (
-                <h3
-                  className="text-lg md:text-xl text-zinc-100 mt-8 mb-4 font-mono font-medium"
-                  {...props}
-                />
-              ),
-
-              p: ({ node, ...props }) => (
-                <p className="mb-6 opacity-90" {...props} />
-              ),
-
-              ul: ({ node, ...props }) => (
-                <ul
-                  className="list-disc list-inside mb-6 space-y-2 opacity-90"
-                  {...props}
-                />
-              ),
-
-              ol: ({ node, ...props }) => (
-                <ol
-                  className="list-decimal list-inside mb-6 space-y-2 opacity-90"
-                  {...props}
-                />
-              ),
-
-              a: ({ node, ...props }) => (
-                <a
-                  className="text-emerald-400 hover:text-emerald-300 hover:underline underline-offset-4 transition-colors"
-                  {...props}
-                />
-              ),
-
-              blockquote: ({ node, ...props }) => (
-                <blockquote
-                  className="border-l-2 border-emerald-500 pl-4 italic text-zinc-400 my-6 bg-zinc-900/30 py-2 pr-4"
-                  {...props}
-                />
-              ),
-
-              code({ node, inline, className, children, ...props }) {
-                const match =
-                  /language-(\w+)/.exec(className || '');
-
-                return !inline && match ? (
-                  <div className="my-8 border border-zinc-800 text-sm font-mono bg-[#050505]">
-                    <div className="bg-zinc-900/80 px-4 py-2 text-xs text-zinc-500 border-b border-zinc-800 uppercase tracking-widest">
-                      {match[1]}
-                    </div>
-
-                    <SyntaxHighlighter
-                      style={vscDarkPlus}
-                      language={match[1]}
-                      PreTag="div"
-                      customStyle={{
-                        margin: 0,
-                        padding: '1.25rem',
-                        background: 'transparent'
-                      }}
-                      {...props}
-                    >
-                      {String(children).replace(/\n$/, '')}
-                    </SyntaxHighlighter>
-                  </div>
-                ) : (
-                  <code
-                    className="bg-zinc-900 text-emerald-400 px-1.5 py-0.5 text-[0.85em] border border-zinc-800 rounded-sm font-mono"
-                    {...props}
-                  >
-                    {children}
-                  </code>
-                );
-              }
-            }}
-          >
-            {post.content}
-          </ReactMarkdown>
-        </div>
-      </article>
-    </div>
+    <article>
+      <p className="text-sm">
+        <Link to="/writeups">« writeups</Link>
+      </p>
+      <h2 className="!mb-1 !mt-6 text-2xl">{post.title}</h2>
+      <p className="text-sm text-zinc-500">
+        {post.date}
+        {post.tags?.length > 0 && ` — ${post.tags.join(', ')}`}
+      </p>
+      <hr />
+      <ReactMarkdown remarkPlugins={[remarkMath]} rehypePlugins={[rehypeKatex]} components={md}>
+        {post.content}
+      </ReactMarkdown>
+    </article>
   );
 };
 
+/* ------------------------------------------------------------------ */
+/* App                                                                */
+/* ------------------------------------------------------------------ */
+
 function App() {
   const posts = useMarkdownPosts();
+  const [terminalOpen, setTerminalOpen] = useState(false);
 
   return (
     <Router>
-      <div className="min-h-screen relative flex flex-col bg-[#050505] text-zinc-300 selection:bg-emerald-500/30 selection:text-white overflow-x-hidden">
+      <div id="top" className="mx-auto max-w-[70ch] px-5 py-10 sm:py-14">
         <Header />
 
-        <main className="flex-grow w-full flex justify-center">
+        <main>
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route
-              path="/writeups"
-              element={<WriteupsPage posts={posts} />}
-            />
-            <Route
-              path="/writeups/:id"
-              element={<ArticleReader posts={posts} />}
-            />
+            <Route path="/" element={<HomePage posts={posts} />} />
+            <Route path="/writeups" element={<WriteupsPage posts={posts} />} />
+            <Route path="/writeups/:id" element={<ArticleReader posts={posts} />} />
           </Routes>
         </main>
 
-        <InteractiveTerminal />
-
-        <footer className="border-t border-zinc-900 mt-auto relative z-20">
-          <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="text-zinc-600 text-xs font-mono">
-              <p>{new Date().getFullYear()} Matheus Henrique</p>
-            </div>
-
-            <div className="flex gap-6">
-              <a
-                href="https://github.com/Makonmm"
-                target="_blank"
-                rel="noreferrer"
-                className="text-zinc-600 hover:text-zinc-300 transition-colors"
-              >
-                <FiGithub size={18} />
-              </a>
-
-              <a
-                href="https://linkedin.com/in/matheus-henrique-ramos-siqueira-890052200/"
-                target="_blank"
-                rel="noreferrer"
-                className="text-zinc-600 hover:text-zinc-300 transition-colors"
-              >
-                <FiLinkedin size={18} />
-              </a>
-            </div>
-          </div>
-        </footer>
+        <Footer onTerminal={() => setTerminalOpen(true)} />
       </div>
+
+      {terminalOpen && <Terminal onClose={() => setTerminalOpen(false)} />}
     </Router>
   );
 }
